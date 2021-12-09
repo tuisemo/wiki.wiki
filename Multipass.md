@@ -37,3 +37,29 @@ multipass mount D:\workspace cloudhost
 
 multipass set local.privileged-mounts=true
 ```
+
+
+#### 可视化管理
+
+我们可以将Multipass使用的管理程序更改为VirtualBox。如果我们在安装Multipass就选择了VirtualBox，那么可以跳过变更设置这一操作。
+也可以执行以下命令查看当前管理程序：
+```powershell
+multipass get local.driver=virtualbox
+```
+
+如果不是virtualbox，则执行以下的命令进行变更：
+```powershell
+multipass set local.driver=virtualbox
+```
+
+**在VirtualBox 中查找Multipass 实例**
+
+[操作指南](https://multipass.run/docs/using-virtualbox-in-multipass-windows)
+
+当我们正常打开VirtualBox 应用，并不能看到Multipass 关联创建的实例，这是因为Multipass 作为系统帐户运行。因此要在 VirtualBox 中或通过VBoxManage命令查看实例。
+
+必须通过PsExec -s. 在Downloads文件夹中下载并解压[PSTools.zip](https://download.sysinternals.com/files/PSTools.zip)，然后在管理 PowerShell 中运行：
+```powershell
+& $env:USERPROFILE\Downloads\PSTools\PsExec.exe -s -i $env:VBOX_MSI_INSTALL_PATH\VirtualBox.exe
+```
+
